@@ -1,0 +1,203 @@
+{
+  "format": "orbital.topology",
+  "version": 1,
+  "name": "Basic Single Conversion",
+  "description": "The same Ku-band downlink without a low-noise amplifier: feeder loss, filter loss and the mixer noise figure add up directly. Compare with 'Single Conversion with LNA'.",
+  "nodes": [
+    {
+      "id": "ant1",
+      "type": "antenna.rx",
+      "label": "ANT-1",
+      "position": [
+        0.0,
+        0.0
+      ],
+      "params": {
+        "gain_dbi": 37.5,
+        "noise_temperature_k": 45.0,
+        "signal_power_dbm": -125.0,
+        "frequency_hz": 11725000000.0,
+        "bandwidth_hz": 30000000.0
+      }
+    },
+    {
+      "id": "cbl1",
+      "type": "passive.cable",
+      "label": "CBL-1",
+      "position": [
+        200.0,
+        0.0
+      ],
+      "params": {
+        "loss_db": 1.0,
+        "physical_temperature_k": 290.0
+      }
+    },
+    {
+      "id": "bpf1",
+      "type": "passive.bpf",
+      "label": "BPF-1",
+      "position": [
+        400.0,
+        0.0
+      ],
+      "params": {
+        "center_frequency_hz": 11725000000.0,
+        "bandwidth_hz": 500000000.0,
+        "insertion_loss_db": 0.8,
+        "order": 5,
+        "physical_temperature_k": 290.0
+      }
+    },
+    {
+      "id": "mix1",
+      "type": "conv.mixer",
+      "label": "MIX-1",
+      "position": [
+        600.0,
+        0.0
+      ],
+      "params": {
+        "conversion_gain_db": -7.0,
+        "noise_figure_db": 7.5,
+        "mode": "difference",
+        "required_lo_power_dbm": 7.0,
+        "output_p1db_dbm": 1.0
+      }
+    },
+    {
+      "id": "ifa1",
+      "type": "amp.if",
+      "label": "IFA-1",
+      "position": [
+        800.0,
+        0.0
+      ],
+      "params": {
+        "gain_db": 30.0,
+        "noise_figure_db": 3.0,
+        "frequency_hz": 1200000000.0,
+        "bandwidth_hz": 800000000.0,
+        "output_p1db_dbm": 15.0
+      }
+    },
+    {
+      "id": "bpf2",
+      "type": "passive.bpf",
+      "label": "BPF-2",
+      "position": [
+        1000.0,
+        0.0
+      ],
+      "params": {
+        "center_frequency_hz": 1125000000.0,
+        "bandwidth_hz": 60000000.0,
+        "insertion_loss_db": 1.5,
+        "order": 5,
+        "physical_temperature_k": 290.0
+      }
+    },
+    {
+      "id": "lo1",
+      "type": "osc.lo",
+      "label": "LO-1",
+      "position": [
+        600.0,
+        200.0
+      ],
+      "params": {
+        "frequency_hz": 10600000000.0,
+        "output_power_dbm": 10.0
+      }
+    },
+    {
+      "id": "sa1",
+      "type": "inst.spectrum",
+      "label": "SA-1",
+      "position": [
+        1100.0,
+        -180.0
+      ],
+      "params": {}
+    }
+  ],
+  "connections": [
+    {
+      "id": "c1",
+      "source": {
+        "node": "ant1",
+        "port": "out"
+      },
+      "target": {
+        "node": "cbl1",
+        "port": "in"
+      }
+    },
+    {
+      "id": "c2",
+      "source": {
+        "node": "cbl1",
+        "port": "out"
+      },
+      "target": {
+        "node": "bpf1",
+        "port": "in"
+      }
+    },
+    {
+      "id": "c3",
+      "source": {
+        "node": "bpf1",
+        "port": "out"
+      },
+      "target": {
+        "node": "mix1",
+        "port": "in"
+      }
+    },
+    {
+      "id": "c4",
+      "source": {
+        "node": "mix1",
+        "port": "out"
+      },
+      "target": {
+        "node": "ifa1",
+        "port": "in"
+      }
+    },
+    {
+      "id": "c5",
+      "source": {
+        "node": "ifa1",
+        "port": "out"
+      },
+      "target": {
+        "node": "bpf2",
+        "port": "in"
+      }
+    },
+    {
+      "id": "c6",
+      "source": {
+        "node": "lo1",
+        "port": "lo_out"
+      },
+      "target": {
+        "node": "mix1",
+        "port": "lo"
+      }
+    },
+    {
+      "id": "c7",
+      "source": {
+        "node": "bpf2",
+        "port": "out"
+      },
+      "target": {
+        "node": "sa1",
+        "port": "in"
+      }
+    }
+  ]
+}

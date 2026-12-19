@@ -1,0 +1,8 @@
+# Runtime
+PySide6-Essentials>=6.7
+pyqtgraph>=0.13.7
+numpy>=1.26
+pydantic>=2.6
+
+# Development
+pytest>=8.0

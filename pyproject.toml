@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "orbital"
+version = "1.0.0"
+description = "ORBITAL — Advanced Satellite Receiver & Noise Simulator"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "PySide6-Essentials>=6.7",
+    "pyqtgraph>=0.13.7",
+    "numpy>=1.26",
+    "pydantic>=2.6",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+orbital = "orbital.main:main"
+
+[project.entry-points."orbital.components"]
+# Third-party packages register extra components here, e.g.
+# my_component = "my_package.module:MyComponentDefinition"
+
+[tool.setuptools.packages.find]
+include = ["orbital*"]
+
+[tool.setuptools.package-data]
+orbital = ["presets/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
